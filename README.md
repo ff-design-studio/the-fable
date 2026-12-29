@@ -1,14 +1,31 @@
 # The Fable · página de download
 
-Página de um só arquivo HTML, sem build, para o grupo baixar o aplicativo e aprender a instalar. O código do jogo fica em outro repositório.
+A porta de entrada do The Fable: conta a história do jogo, mostra uma noite na mesa e entrega o instalador. HTML, CSS e JavaScript sem build e sem biblioteca. O código do jogo fica em outro repositório.
 
-- **Publicação:** GitHub Pages, a partir da `main`. Endereço previsto: `https://ff-design-studio.github.io/the-fable/`.
-- **Instaladores:** ficam em Releases, nunca dentro do repositório. A versão `v0.5.0` tem estes arquivos:
-  - `The-Fable-0.5.0-mac-arm64.dmg` e `latest-mac.yml`
-  - `The-Fable-0.5.0-win-x64.exe`, `The-Fable-0.5.0-win-x64.exe.blockmap` e `latest.yml`
-- **Atualização:** o aplicativo lê os arquivos `latest` da release mais recente. Sem eles, ninguém recebe o aviso.
-- **Versão nova:** crie a release, troque a versão nos dois links e na linha "Versão" do `index.html`.
-- **Visual:** cores, fontes e botão vêm do aplicativo. As artes são cópias de `app/assets/casa`.
-- **Ver no computador:** `python3 -m http.server 4321` nesta pasta e abra `http://localhost:4321`.
+No ar em https://ff-design-studio.github.io/the-fable/, pelo GitHub Pages, a partir da `main`.
 
-As fontes Barlow e Londrina Solid usam a licença OFL, incluída em `fontes/`.
+## Como a página se organiza
+
+| Parte | O que faz | Onde |
+|---|---|---|
+| História | Um palco parado com seis artes. O fogo queima uma para mostrar a próxima, num shader WebGL | `historia.js` |
+| Dado | Um d20 em canvas 2D, com as faces opostas somando 21 | `dado.js` |
+| Noite no casarão | O mapa do jogo com câmera, névoa, chuva e tokens, em quatro passos | `estilo.css` e `pagina.js` |
+| Mundos e personagem | Seis elencos por aba e vinte personagens montados com as peças do jogo | `pagina.js` |
+| Novidades, instalação e dúvidas | Texto | `index.html` |
+
+## Publicar uma versão
+
+1. Crie a Release com os instaladores e os arquivos `latest`. O aplicativo lê os `latest` da Release mais recente; sem eles, ninguém recebe o aviso.
+2. Rode `node publicar.mjs <pasta-do-jogo>`. Ele lê as novidades que o próprio jogo mostra e troca os links, o número e o quadro de novidades.
+3. Confira no computador, faça o commit e o push na `main`.
+
+Para ver no computador, rode `python3 -m http.server 4321` nesta pasta e abra `http://localhost:4321`.
+
+## Desempenho
+
+- A primeira tela pesa cerca de 220 KB. O resto carrega conforme a pessoa rola, até 1,3 MB.
+- Cada animação para quando sai da tela.
+- Com "reduzir movimento" ligado no sistema, as artes só se alternam. Sem WebGL também.
+
+As artes são do jogo. Barlow e Londrina Solid usam a licença OFL, incluída em `fontes/`.
