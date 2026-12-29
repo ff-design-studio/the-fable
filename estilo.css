@@ -152,6 +152,11 @@ html:not(.js) .mundos-palco{height:auto;display:grid;gap:40px}html:not(.js) .mun
 .novidades-lista>dl{padding-bottom:40px;border-bottom:1px solid var(--cor-borda)}.novidades details dl{padding:4px 0 28px}.novidades summary small{margin-left:auto;font-size:16px;font-weight:400;color:var(--cor-texto-suave)}
 
 .tela{grid-column:1/-1;margin-top:24px;border:1px solid var(--cor-borda);box-shadow:0 24px 64px #0000008c}.tela img{width:100%}
+details .tela{margin:0 0 32px;box-shadow:none}
+.caras{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:8px 0 0;padding:0;list-style:none}
+.caras li{position:relative;overflow:hidden;background:#3d2117;border-bottom:4px solid var(--cor-destaque);transition:background .3s}
+.caras img{width:100%;transform-origin:50% 100%;transition:transform .5s var(--curva)}.caras li:hover{background:var(--cor-destaque)}.caras li:hover img{transform:scale(1.07)}
+.caras span{display:block;position:relative;padding:12px 8px 10px;background:#24130d;text-align:center;font-weight:600;font-size:16px}
 
 /* Download */
 .levar{margin-top:clamp(88px,10vw,150px);padding:clamp(72px,9vw,130px) var(--margem);background:radial-gradient(circle at 50% 125%,#ff9a4a,#e3561a00 62%),#d94f16;color:#fff4e6;text-align:center;display:grid;justify-items:center}
@@ -198,6 +203,7 @@ details p{padding:0 40px 24px 0;max-width:58ch;color:var(--cor-texto-suave)}
 
 @media(max-width:1000px){.topo-links{display:none}.topo .botao{margin-left:auto}}
 @media(max-width:900px){
+  .caras{grid-template-columns:repeat(3,minmax(0,1fr))}
   .instalar,.ajuda,.novidades{grid-template-columns:minmax(0,1fr)}.passos-linha{grid-template-columns:repeat(2,minmax(0,1fr))}
   .requisitos{flex-direction:column}.requisitos div{max-width:none}
   .personagem{grid-template-columns:minmax(0,1fr)}.personagem-texto{padding-bottom:40px}
@@ -213,6 +219,7 @@ details p{padding:0 40px 24px 0;max-width:58ch;color:var(--cor-texto-suave)}
   .abertura{justify-content:flex-end;padding-bottom:32px}.painel{align-items:flex-end;padding-bottom:16svh}
   h1{font-size:clamp(44px,14.4vw,64px)}.chamada{margin-top:16px}.baixar{margin-top:24px}.baixar,.baixar .botao{width:100%}.botao{padding-inline:22px}.nota{margin-top:20px}
   .painel-dado{min-height:130svh}.dado{left:50%;top:38%}
+  .caras{grid-template-columns:repeat(2,minmax(0,1fr))}
   .novidades dl{grid-template-columns:1fr;gap:20px}.fila img{height:140px}.fila>div{gap:22px}
   .abas{display:flex}.abas button{flex:1;min-width:0}
   .passos-linha{grid-template-columns:minmax(0,1fr);gap:32px}.passos-linha li{padding:0 0 0 68px}.passos-linha li::before{top:-4px}

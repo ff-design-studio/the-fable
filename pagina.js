@@ -76,4 +76,4 @@ const line=$('.fila');new IntersectionObserver(([e])=>line.classList.toggle('and
 
 /* ---- Cada bloco sobe uma vez, quando chega ---- */
 const rise=new IntersectionObserver(list=>{for(const e of list)if(e.isIntersecting){e.target.classList.add('veio');rise.unobserve(e.target);}},{rootMargin:'0px 0px -12%'});
-all('.mundos>h2,.personagem-texto>*,.personagem-palco,.novidades header>*,.novidades dl>div,.levar>*,.secao-topo,.passos li,.ajuda>h2,.duvidas',el=>{el.classList.add('surge');el.style.setProperty('--i',Math.min(5,[...el.parentElement.children].indexOf(el)));rise.observe(el);});
+all('.mundos>h2,.personagem-texto>*,.personagem-palco,.novidades header>*,.novidades dl>div,.caras li,.levar>*,.secao-topo,.passos li,.ajuda>h2,.duvidas',el=>{el.classList.add('surge');el.style.setProperty('--i',Math.min(5,[...el.parentElement.children].indexOf(el)));rise.observe(el);});
