@@ -3,57 +3,204 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Baixar The Fable</title>
-<meta name="description" content="Baixe o aplicativo, entre com o código do mestre e jogue RPG com o seu grupo no mesmo mapa.">
+<title>The Fable: RPG de mesa com o grupo inteiro</title>
+<meta name="description" content="Mapa, névoa, dados, câmera e voz no mesmo lugar. O mestre abre a sessão, o grupo entra com um código.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#140a07">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="The Fable">
-<meta property="og:description" content="Baixe o aplicativo, entre com o código do mestre e jogue RPG com o seu grupo no mesmo mapa.">
+<meta property="og:description" content="Mapa, névoa, dados, câmera e voz no mesmo lugar. O mestre abre a sessão, o grupo entra com um código.">
 <meta property="og:image" content="https://ff-design-studio.github.io/the-fable/arte/previa.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="arte/marca.svg">
-<link rel="preload" as="image" href="arte/fundo-chama.webp">
+<link rel="preload" as="image" href="arte/fundo-entrada.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="fontes/LondrinaSolid-Black.woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 <script>document.documentElement.classList.add('js')</script>
+<script type="module" src="pagina.js"></script>
 </head>
 <body>
+<a class="pular" href="#baixar">Ir para o download</a>
 
-<header class="abertura">
-  <img class="abertura-arte" src="arte/fundo-chama.webp" width="1672" height="941" alt="">
-  <div class="abertura-texto">
-    <p class="marca"><img src="arte/marca.svg" width="44" height="50" alt=""><span>The Fable</span></p>
-    <h1><span>O grupo inteiro</span> <span>na mesma mesa</span></h1>
-    <p class="chamada">Baixe o aplicativo, entre com o código do mestre e jogue no mesmo mapa, com fichas, dados, câmera e voz.</p>
-
-    <div class="baixar" id="baixar">
-      <a class="botao" data-sistema="mac" href="https://github.com/ff-design-studio/the-fable/releases/download/v0.6.0/The-Fable-0.6.0-mac-arm64.dmg">Baixar para Mac</a>
-      <a class="botao" data-sistema="windows" href="https://github.com/ff-design-studio/the-fable/releases/download/v0.6.0/The-Fable-0.6.0-win-x64.exe">Baixar para Windows</a>
-    </div>
-    <div class="celular" hidden>
-      <p>O The Fable roda no computador. Mande este link para você e abra por lá.</p>
-      <button class="botao" type="button" id="copiar">Copiar link</button>
-    </div>
-    <dl class="requisitos">
-      <div><dt>Mac</dt><dd>Chip Apple (M1 ou mais novo), macOS 13 ou mais novo</dd></div>
-      <div><dt>Windows</dt><dd>Windows 10 ou 11, 64 bits</dd></div>
-      <div><dt>Versão</dt><dd>0.6.0, de teste. Cerca de 140 MB. O jogo avisa quando sair outra</dd></div>
-    </dl>
-  </div>
-</header>
+<nav class="topo" aria-label="Principal">
+  <a class="marca" href="#inicio"><img src="arte/marca.svg" width="36" height="41" alt=""><span>The Fable</span></a>
+  <div class="topo-links"><a href="#mesa">O jogo</a><a href="#mundos">Mundos</a><a href="#personagem">Personagem</a><a href="#novidades">Novidades</a><a href="#instalar">Como instalar</a></div>
+  <a class="botao botao-p" id="topo-baixar" href="#baixar">Baixar</a>
+</nav>
 
 <main>
-  <section class="instalar" aria-labelledby="instalar">
+<section class="historia" id="inicio" aria-label="A história">
+  <div class="historia-palco" aria-hidden="true">
+    <img class="historia-arte ativa" src="arte/fundo-entrada.webp" width="2400" height="1542" fetchpriority="high" alt="">
+    <canvas class="historia-luz"></canvas>
+    <span class="historia-sombra"></span>
+  </div>
+
+  <header class="painel abertura">
+    <h1><span>O grupo inteiro</span> <span>na mesma mesa</span></h1>
+    <p class="chamada">RPG de mesa no computador. Mapa, névoa, dados, câmera e voz no mesmo lugar. O mestre abre a sessão, o grupo entra com um código.</p>
+    <div class="baixar">
+        <a class="botao" data-sistema="mac" href="https://github.com/ff-design-studio/the-fable/releases/download/v0.6.0/The-Fable-0.6.0-mac-arm64.dmg">Baixar para Mac</a>
+        <a class="botao" data-sistema="windows" href="https://github.com/ff-design-studio/the-fable/releases/download/v0.6.0/The-Fable-0.6.0-win-x64.exe">Baixar para Windows</a>
+    </div>
+    <div class="celular" hidden>
+      <p>O The Fable roda no computador. Copie este link e abra por lá.</p>
+      <button class="botao" type="button" data-copiar>Copiar link</button>
+    </div>
+    <p class="nota">Versão <span data-versao>0.6.0</span>, de teste e sem custo. <a href="#baixar">Veja o que o seu computador precisa</a></p>
+  </header>
+
+  <div class="painel"><p class="verso">Contam que uma mula de fogo corre de mundo em mundo.</p></div>
+  <div class="painel" data-arte="arte/mundo-terror.webp"><p class="verso">Onde ela passa, uma história acende. Algumas, no escuro.</p></div>
+  <div class="painel" data-arte="arte/mundo-medieval.webp"><p class="verso">Outras, nas costas de um castelo que anda.</p></div>
+  <div class="painel" data-arte="arte/mundo-farol.webp"><p class="verso">Outras, em alto-mar, com um farol só para guiar.</p></div>
+  <div class="painel" data-arte="arte/mundo-cosmos.webp"><p class="verso">E há as que ficam tão longe que o céu muda de cor.</p></div>
+  <div class="painel painel-dado" data-arte="arte/mundo-escalada.webp">
+    <div>
+      <p class="verso">O seu grupo já viu o clarão. Falta jogar o dado.</p>
+      <p class="sorte" role="status"></p>
+    </div>
+    <button class="dado" type="button" aria-label="Rolar o dado de vinte lados"><canvas width="640" height="640"></canvas><span class="dado-dica">Role o dado</span></button>
+  </div>
+</section>
+
+<section class="noite" id="mesa" aria-labelledby="mesa-titulo" data-cena="1">
+  <div class="noite-palco" aria-hidden="true">
+    <div class="noite-camera"><div class="noite-mapa">
+      <img class="noite-chao" src="arte/casarao/mapa.webp" width="1600" height="1600" loading="lazy" decoding="async" alt="">
+      <i class="nevoa" style="--x:1.6;--y:1.6;--w:20.8;--h:7.6"></i>
+      <i class="nevoa" style="--x:1.6;--y:9;--w:20.8;--h:3.1" data-abre="3"></i>
+      <i class="nevoa" style="--x:1.6;--y:12;--w:7.5;--h:10.4"></i>
+      <i class="nevoa" style="--x:9;--y:12;--w:6;--h:10.4" data-abre="2"></i>
+      <i class="nevoa" style="--x:15;--y:12;--w:7.4;--h:10.4"></i>
+      <span class="peca oculta" style="--x:5.5;--y:7.5"><img src="arte/casarao/espectro.webp" loading="lazy" alt=""></span>
+      <span class="peca oculta" style="--x:5;--y:18.5"><img src="arte/casarao/governanta.webp" loading="lazy" alt=""></span>
+      <span class="peca oculta" style="--x:12;--y:7"><img src="arte/casarao/boneca.webp" loading="lazy" alt=""></span>
+      <span class="peca grupo" style="--x:11;--y:20.6;--i:0"><img src="arte/gente/01.webp" loading="lazy" alt=""></span>
+      <span class="peca grupo" style="--x:13.1;--y:20.8;--i:1"><img src="arte/gente/03.webp" loading="lazy" alt=""></span>
+      <span class="peca grupo" style="--x:12;--y:19;--i:2"><img src="arte/gente/08.webp" loading="lazy" alt=""></span>
+      <span class="peca grupo" style="--x:13.8;--y:18.9;--i:3"><img src="arte/gente/07.webp" loading="lazy" alt=""></span>
+      <span class="peca monstro oculta" style="--x:12;--y:11.6"><img src="arte/casarao/carnical.webp" loading="lazy" alt=""><b class="vida"><i></i></b></span>
+    </div></div>
+    <canvas class="noite-chuva"></canvas><span class="noite-raio"></span><span class="noite-sombra"></span>
+    <div class="noite-dado"><canvas width="560" height="560"></canvas><p><b>Acertou</b><span>11 de dano</span></p></div>
+  </div>
+  <div class="noite-textos">
+    <header class="noite-passo" data-passo="1"><div><h2 id="mesa-titulo">Uma noite no casarão</h2><h3>O mestre prepara a cena</h3><p>Ele escolhe um dos 12 cenários prontos ou traz o próprio mapa. Paredes, névoa, clima e elenco entram juntos, e só o mestre vê quem está escondido.</p></div></header>
+    <div class="noite-passo" data-passo="2"><div><h3>O grupo entra</h3><p>Cada um com o código, a câmera ligada e o personagem que montou. O token anda até onde a parede deixa, e a névoa abre quando o mestre quer.</p></div></div>
+    <div class="noite-passo" data-passo="3"><div><h3>Alguma coisa ouviu</h3><p>São 42 criaturas com ficha, ataques e nível de perigo. O mestre clica, e o monstro aparece para todo mundo.</p></div></div>
+    <div class="noite-passo" data-passo="4"><div><h3>O dado cai na mesa</h3><p>Todos veem a rolagem em 3D. Quem acerta rola o dano, o mestre confirma e a vez passa para o próximo.</p></div></div>
+  </div>
+</section>
+
+<section class="mundos" id="mundos" aria-labelledby="mundos-titulo" data-mundo="terror">
+  <h2 id="mundos-titulo">Escolha onde a história começa</h2>
+  <div class="mundos-palco">
+      <article class="mundo" id="mundo-hoje" data-mundo="hoje" role="tabpanel" aria-labelledby="aba-hoje">
+        <img class="mundo-mapa" src="arte/mundos/hoje.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="">
+        <div class="mundo-elenco" aria-hidden="true"><img src="arte/mundos/policial.webp" width="283" height="600" loading="lazy" decoding="async" alt=""><img src="arte/mundos/investigadora.webp" width="240" height="600" loading="lazy" decoding="async" alt=""><img src="arte/mundos/hacker.webp" width="208" height="600" loading="lazy" decoding="async" alt=""><img src="arte/mundos/capanga.webp" width="386" height="600" loading="lazy" decoding="async" alt=""><img src="arte/mundos/cao-de-guarda.webp" width="531" height="600" loading="lazy" decoding="async" alt=""></div>
+        <div class="mundo-texto"><h3>Hoje</h3><p>A cidade que você conhece, depois que as luzes apagam.</p><p class="mundo-cenas">Delegacia, hospital e posto de estrada</p></div>
+      </article>
+      <article class="mundo" id="mundo-terror" data-mundo="terror" role="tabpanel" aria-labelledby="aba-terror">
+        <img class="mundo-mapa" src="arte/mundos/terror.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="">
+        <div class="mundo-elenco" aria-hidden="true"><img src="arte/mundos/vampiro.webp" width="287" height="600" loading="lazy" decoding="async" alt=""><img src="arte/mundos/espantalho.webp" width="394" height="600" loading="lazy" decoding="async" alt=""><img src="arte/mundos/lobisomem.webp" width="371" height="600" loading="lazy" decoding="async" alt=""><img src="arte/mundos/zumbi-corpulento.webp" width="384" height="600" loading="lazy" decoding="async" alt=""><img src="arte/mundos/coveiro.webp" width="255" height="600" loading="lazy" decoding="async" alt=""></div>
+        <div class="mundo-texto"><h3>Terror</h3><p>A família saiu há trinta anos. A mesa do jantar ainda está posta.</p><p class="mundo-cenas">Casarão e cemitério</p></div>
+      </article>
+      <article class="mundo" id="mundo-folclore" data-mundo="folclore" role="tabpanel" aria-labelledby="aba-folclore">
+        <img class="mundo-mapa" src="arte/mundos/folclore.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="">
+        <div class="mundo-elenco" aria-hidden="true"><img src="arte/mundos/curupira.webp" width="371" height="600" loading="lazy" decoding="async" alt=""><img src="arte/mundos/iara.webp" width="354" height="600" loading="lazy" decoding="async" alt=""><img src="arte/mundos/mula-sem-cabeca.webp" width="369" height="600" loading="lazy" decoding="async" alt=""><img src="arte/mundos/mapinguari.webp" width="398" height="600" loading="lazy" decoding="async" alt=""><img src="arte/mundos/corpo-seco.webp" width="291" height="600" loading="lazy" decoding="async" alt=""></div>
+        <div class="mundo-texto"><h3>Folclore</h3><p>O que a sua avó contava, agora com ficha e iniciativa.</p><p class="mundo-cenas">Vila ribeirinha e clareira na mata</p></div>
+      </article>
+      <article class="mundo" id="mundo-medieval" data-mundo="medieval" role="tabpanel" aria-labelledby="aba-medieval">
+        <img class="mundo-mapa" src="arte/mundos/medieval.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="">
+        <div class="mundo-elenco" aria-hidden="true"><img src="arte/mundos/cavaleiro.webp" width="298" height="600" loading="lazy" decoding="async" alt=""><img src="arte/mundos/orc.webp" width="448" height="600" loading="lazy" decoding="async" alt=""><img src="arte/mundos/dragao.webp" width="432" height="600" loading="lazy" decoding="async" alt=""><img src="arte/mundos/lich.webp" width="314" height="600" loading="lazy" decoding="async" alt=""><img src="arte/mundos/bardo.webp" width="219" height="600" loading="lazy" decoding="async" alt=""></div>
+        <div class="mundo-texto"><h3>Medieval</h3><p>Descer foi fácil. O portão fechou sozinho.</p><p class="mundo-cenas">Taverna e masmorra</p></div>
+      </article>
+      <article class="mundo" id="mundo-faroeste" data-mundo="faroeste" role="tabpanel" aria-labelledby="aba-faroeste">
+        <img class="mundo-mapa" src="arte/mundos/faroeste.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="">
+        <div class="mundo-elenco" aria-hidden="true"><img src="arte/mundos/xerife.webp" width="253" height="600" loading="lazy" decoding="async" alt=""><img src="arte/mundos/dona-do-saloon.webp" width="234" height="600" loading="lazy" decoding="async" alt=""><img src="arte/mundos/pistoleiro-morto.webp" width="361" height="600" loading="lazy" decoding="async" alt=""><img src="arte/mundos/vaqueiro.webp" width="282" height="600" loading="lazy" decoding="async" alt=""><img src="arte/mundos/coiote.webp" width="606" height="600" loading="lazy" decoding="async" alt=""></div>
+        <div class="mundo-texto"><h3>Faroeste</h3><p>Meio-dia, a rua vazia e uma cortina que acabou de se mexer.</p><p class="mundo-cenas">Rua do saloon</p></div>
+      </article>
+      <article class="mundo" id="mundo-espaco" data-mundo="espaco" role="tabpanel" aria-labelledby="aba-espaco">
+        <img class="mundo-mapa" src="arte/mundos/espaco.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="">
+        <div class="mundo-elenco" aria-hidden="true"><img src="arte/mundos/piloto.webp" width="250" height="600" loading="lazy" decoding="async" alt=""><img src="arte/mundos/engenheira.webp" width="266" height="600" loading="lazy" decoding="async" alt=""><img src="arte/mundos/parasita.webp" width="529" height="600" loading="lazy" decoding="async" alt=""><img src="arte/mundos/androide.webp" width="296" height="600" loading="lazy" decoding="async" alt=""><img src="arte/mundos/drone.webp" width="469" height="600" loading="lazy" decoding="async" alt=""></div>
+        <div class="mundo-texto"><h3>Espaço</h3><p>O computador diz que há oito tripulantes. A escala diz sete.</p><p class="mundo-cenas">Nave cargueira e colônia em outro planeta</p></div>
+      </article>
+  </div>
+  <div class="mundos-abas" role="tablist" aria-label="Mundos">
+        <button type="button" role="tab" id="aba-hoje" aria-controls="mundo-hoje" data-mundo="hoje">Hoje</button>
+        <button type="button" role="tab" id="aba-terror" aria-controls="mundo-terror" data-mundo="terror">Terror</button>
+        <button type="button" role="tab" id="aba-folclore" aria-controls="mundo-folclore" data-mundo="folclore">Folclore</button>
+        <button type="button" role="tab" id="aba-medieval" aria-controls="mundo-medieval" data-mundo="medieval">Medieval</button>
+        <button type="button" role="tab" id="aba-faroeste" aria-controls="mundo-faroeste" data-mundo="faroeste">Faroeste</button>
+        <button type="button" role="tab" id="aba-espaco" aria-controls="mundo-espaco" data-mundo="espaco">Espaço</button>
+  </div>
+</section>
+
+<section class="personagem" id="personagem" aria-labelledby="personagem-titulo">
+  <div class="personagem-texto">
+    <h2 id="personagem-titulo">Ninguém fica igual a ninguém</h2>
+    <p>Escolha o corpo, o porte e o tom de pele. Misture a jaqueta de hoje com a bota medieval. Ponha tatuagem, cicatriz, chifre, coroa ou mochila, na cor que quiser. Se tiver a sua própria arte, envie.</p>
+    <button class="botao" type="button" id="sortear">Sortear outro</button>
+  </div>
+  <div class="personagem-palco"><img src="arte/gente/01.webp" width="243" height="618" loading="lazy" alt="Personagem de jaqueta vermelha, óculos e cabelo black power"></div>
+  <div class="fila" aria-hidden="true"><div><img src="arte/gente/01.webp" width="243" height="618" loading="lazy" decoding="async" alt=""><img src="arte/gente/02.webp" width="313" height="617" loading="lazy" decoding="async" alt=""><img src="arte/gente/03.webp" width="317" height="634" loading="lazy" decoding="async" alt=""><img src="arte/gente/04.webp" width="217" height="608" loading="lazy" decoding="async" alt=""><img src="arte/gente/05.webp" width="290" height="611" loading="lazy" decoding="async" alt=""><img src="arte/gente/06.webp" width="241" height="622" loading="lazy" decoding="async" alt=""><img src="arte/gente/07.webp" width="357" height="612" loading="lazy" decoding="async" alt=""><img src="arte/gente/08.webp" width="384" height="606" loading="lazy" decoding="async" alt=""><img src="arte/gente/09.webp" width="325" height="622" loading="lazy" decoding="async" alt=""><img src="arte/gente/10.webp" width="292" height="606" loading="lazy" decoding="async" alt=""><img src="arte/gente/11.webp" width="327" height="606" loading="lazy" decoding="async" alt=""><img src="arte/gente/12.webp" width="215" height="607" loading="lazy" decoding="async" alt=""><img src="arte/gente/13.webp" width="366" height="620" loading="lazy" decoding="async" alt=""><img src="arte/gente/14.webp" width="382" height="607" loading="lazy" decoding="async" alt=""><img src="arte/gente/15.webp" width="281" height="612" loading="lazy" decoding="async" alt=""><img src="arte/gente/16.webp" width="260" height="634" loading="lazy" decoding="async" alt=""><img src="arte/gente/17.webp" width="388" height="618" loading="lazy" decoding="async" alt=""><img src="arte/gente/18.webp" width="310" height="634" loading="lazy" decoding="async" alt=""><img src="arte/gente/19.webp" width="293" height="625" loading="lazy" decoding="async" alt=""><img src="arte/gente/20.webp" width="305" height="609" loading="lazy" decoding="async" alt=""></div><div><img src="arte/gente/01.webp" width="243" height="618" loading="lazy" decoding="async" alt=""><img src="arte/gente/02.webp" width="313" height="617" loading="lazy" decoding="async" alt=""><img src="arte/gente/03.webp" width="317" height="634" loading="lazy" decoding="async" alt=""><img src="arte/gente/04.webp" width="217" height="608" loading="lazy" decoding="async" alt=""><img src="arte/gente/05.webp" width="290" height="611" loading="lazy" decoding="async" alt=""><img src="arte/gente/06.webp" width="241" height="622" loading="lazy" decoding="async" alt=""><img src="arte/gente/07.webp" width="357" height="612" loading="lazy" decoding="async" alt=""><img src="arte/gente/08.webp" width="384" height="606" loading="lazy" decoding="async" alt=""><img src="arte/gente/09.webp" width="325" height="622" loading="lazy" decoding="async" alt=""><img src="arte/gente/10.webp" width="292" height="606" loading="lazy" decoding="async" alt=""><img src="arte/gente/11.webp" width="327" height="606" loading="lazy" decoding="async" alt=""><img src="arte/gente/12.webp" width="215" height="607" loading="lazy" decoding="async" alt=""><img src="arte/gente/13.webp" width="366" height="620" loading="lazy" decoding="async" alt=""><img src="arte/gente/14.webp" width="382" height="607" loading="lazy" decoding="async" alt=""><img src="arte/gente/15.webp" width="281" height="612" loading="lazy" decoding="async" alt=""><img src="arte/gente/16.webp" width="260" height="634" loading="lazy" decoding="async" alt=""><img src="arte/gente/17.webp" width="388" height="618" loading="lazy" decoding="async" alt=""><img src="arte/gente/18.webp" width="310" height="634" loading="lazy" decoding="async" alt=""><img src="arte/gente/19.webp" width="293" height="625" loading="lazy" decoding="async" alt=""><img src="arte/gente/20.webp" width="305" height="609" loading="lazy" decoding="async" alt=""></div></div>
+</section>
+
+<section class="novidades" id="novidades" aria-labelledby="novidades-titulo">
+<!--novidades-->
+  <header><p class="versao">Versão 0.6.0, de 29/12/2026</p><h2 id="novidades-titulo">Mundo pronto</h2><p>O mestre abre a sessão com cenário, elenco e monstros no lugar, e cada personagem fica com a cara de quem joga.</p><p class="avisa">Quem já tem o jogo recebe o aviso na tela inicial, com um botão para atualizar.</p></header>
+  <div class="novidades-lista">
+    <dl>
+      <div><dt>Acervo do mestre</dt><dd>42 criaturas, 35 pessoas e 12 cenários prontos. Aperte A na mesa e ponha no mapa com um clique.</dd></div>
+      <div><dt>Personagem do seu jeito</dt><dd>Seis portes, 13 cabelos, roupas que combinam entre si, tatuagens, cicatrizes e acessórios, em qualquer cor.</dd></div>
+      <div><dt>Clima no mapa</dt><dd>Chuva, tempestade, neblina, neve e a luz de cada hora do dia.</dd></div>
+      <div><dt>Tokens com vida</dt><dd>Eles andam, avançam no golpe, desviam e caem.</dd></div>
+      <div><dt>NPC sob medida</dt><dd>O mestre monta a aparência com as mesmas peças dos jogadores e escolhe o tamanho no mapa.</dd></div>
+      <div><dt>Aparência renovada</dt><dd>Seu personagem continua como estava. Para usar o traço novo, abra a aparência dele e salve de novo.</dd></div>
+    </dl>
+    <details><summary><span>O jogo se atualiza</span><small>0.5.0</small></summary><dl>
+      <div><dt>Jogo</dt><dd>A interface e as regras novas entram sem baixar nada.</dd></div>
+      <div><dt>Aplicativo</dt><dd>No Windows ele se atualiza sozinho. No Mac, o botão baixa e abre o instalador.</dd></div>
+    </dl></details>
+    <details><summary><span>Dados na mesa</span><small>0.4.0</small></summary><dl>
+      <div><dt>Dano à parte</dt><dd>Quem acerta rola o próprio dano num segundo momento.</dd></div>
+      <div><dt>Vez automática</dt><dd>Depois do ataque, a vez passa sozinha em 10 segundos. O mestre liga e desliga.</dd></div>
+      <div><dt>Dado físico</dt><dd>Com o ok do mestre, você rola na sua mesa e escreve o que saiu.</dd></div>
+      <div><dt>Volume de cada pessoa</dt><dd>De 0 a 200%, guardado no seu computador.</dd></div>
+    </dl></details>
+  </div>
+  <figure class="tela"><img src="arte/tela-acervo.webp" width="2200" height="1375" loading="lazy" decoding="async" alt="Mesa do mestre: o Acervo aberto com criaturas, a ficha do esqueleto e o mapa da taverna atrás"></figure>
+<!--/novidades-->
+</section>
+
+<section class="levar" id="baixar" aria-labelledby="baixar-titulo">
+  <h2 id="baixar-titulo">Junte o grupo</h2>
+  <div class="baixar">
+        <a class="botao" data-sistema="mac" href="https://github.com/ff-design-studio/the-fable/releases/download/v0.6.0/The-Fable-0.6.0-mac-arm64.dmg">Baixar para Mac</a>
+        <a class="botao" data-sistema="windows" href="https://github.com/ff-design-studio/the-fable/releases/download/v0.6.0/The-Fable-0.6.0-win-x64.exe">Baixar para Windows</a>
+  </div>
+  <div class="celular" hidden>
+    <p>O The Fable roda no computador. Copie este link e abra por lá.</p>
+    <button class="botao" type="button" data-copiar>Copiar link</button>
+  </div>
+  <dl class="requisitos">
+    <div><dt>Mac</dt><dd>Chip Apple (M1 ou mais novo), macOS 13 ou mais novo</dd></div>
+    <div><dt>Windows</dt><dd>Windows 10 ou 11, 64 bits</dd></div>
+    <div><dt>Versão</dt><dd><span data-versao>0.6.0</span>, de teste. Cerca de 140 MB</dd></div>
+  </dl>
+</section>
+
+<section class="instalar" id="instalar" aria-labelledby="instalar-titulo">
     <div class="secao-topo">
-      <h2 id="instalar">Como instalar</h2>
+      <h2 id="instalar-titulo">Como instalar</h2>
       <p>Seu computador vai mostrar um alerta na primeira vez, porque esta versão de teste ainda não tem o registro pago da Apple e da Microsoft. Libere só se você recebeu este link do seu grupo.</p>
       <div class="abas" role="tablist" aria-label="Sistema do computador" hidden>
         <button type="button" role="tab" id="aba-mac" aria-controls="passos-mac" data-sistema="mac">Mac</button>
         <button type="button" role="tab" id="aba-windows" aria-controls="passos-windows" data-sistema="windows">Windows</button>
       </div>
     </div>
-
     <div class="passos-area">
       <div class="passos-painel" id="passos-mac" data-sistema="mac">
         <h3>No Mac</h3>
@@ -73,39 +220,33 @@
         </ol>
       </div>
     </div>
-  </section>
+</section>
 
-  <section class="entrar" aria-labelledby="entrar">
-    <div class="secao-topo">
-      <h2 id="entrar">Como entrar na mesa</h2>
-      <p>Faça isso antes do dia da sessão. Assim o grupo já começa jogando.</p>
-    </div>
-    <figure class="tela"><img src="arte/mesa.webp" width="2400" height="1500" loading="lazy" alt="Mesa do The Fable na visão de um jogador: o mapa de um estacionamento à noite, com os personagens do grupo, a ficha no canto e o botão de rolar dados."></figure>
+<section class="entrar" aria-labelledby="entrar-titulo">
+    <div class="secao-topo"><h2 id="entrar-titulo">Antes da sessão</h2><p>Faça isso uns dias antes. Assim o grupo já começa jogando.</p></div>
     <ol class="passos passos-linha">
       <li><h4>Crie a sua conta</h4><p>Escolha uma senha que você não usa em outro lugar e guarde bem. Esta versão ainda não recupera senha.</p></li>
       <li><h4>Digite o código</h4><p>São 6 letras e números que o mestre passa. Na tela inicial, use <b>Entrar com código</b>.</p></li>
-      <li><h4>Monte o personagem</h4><p>Escolha corpo, cabelo, roupa e acessórios, ou envie a sua própria arte.</p></li>
+      <li><h4>Monte o personagem</h4><p>Escolha as peças ou envie a sua própria arte.</p></li>
       <li><h4>Espere o mestre abrir</h4><p>Quando a sessão começar, um aviso aparece no app. Entre e libere câmera e microfone.</p></li>
     </ol>
-  </section>
+</section>
 
-  <section class="ajuda" aria-labelledby="ajuda">
-    <h2 id="ajuda">Se algo não funcionar</h2>
+<section class="ajuda" aria-labelledby="ajuda-titulo">
+    <h2 id="ajuda-titulo">Perguntas do grupo</h2>
     <div class="duvidas">
+      <details><summary>Já tenho o jogo. Como atualizo?</summary><p>Abra o The Fable: um aviso aparece no topo quando sai versão nova, e o botão atualiza. Se a sua versão é a 0.4.0 ou anterior, baixe o aplicativo aqui mais uma vez e instale por cima. Sua conta e suas campanhas continuam.</p></details>
+      <details><summary>Quanto custa?</summary><p>Esta versão de teste não custa nada.</p></details>
+      <details><summary>Que sistemas de RPG dá para jogar?</summary><p>Qualquer um, com a ficha livre: você escreve os atributos, os testes e as fórmulas de dado do seu sistema.</p></details>
       <details><summary>A câmera ou a voz não conectam</summary><p>Algumas redes bloqueiam a ligação direta entre os computadores. O mapa e os dados continuam funcionando. Usem uma chamada em outro app para conversar durante a sessão.</p></details>
       <details><summary>O código não foi encontrado</summary><p>Confira as 6 letras e números com o mestre. Depois, abra o menu <b>Mesa</b> e veja se <b>Jogar pelo servidor online</b> está marcado.</p></details>
       <details><summary>Minha conta sumiu</summary><p>Quem testou uma versão anterior pode estar jogando só no próprio computador. No menu <b>Mesa</b>, marque <b>Jogar pelo servidor online</b> e crie a conta de novo.</p></details>
       <details><summary>Meu Mac tem chip Intel</summary><p>Ainda não há instalador para ele. Avise quem mandou este link.</p></details>
       <details><summary>Deu outro erro</summary><p>Tire um print da tela e mande para quem convidou você, contando o que estava fazendo na hora.</p></details>
     </div>
-  </section>
+</section>
 </main>
 
-<footer class="fim">
-  <img src="arte/fundo-escalada.webp" width="1920" height="1081" loading="lazy" alt="">
-  <div class="fim-texto"><p class="fim-frase">Boa sessão.</p><a class="botao" href="#baixar">Voltar para o download</a></div>
-</footer>
-
-<script src="pagina.js"></script>
+<footer class="fim"><img src="arte/marca.svg" width="44" height="50" alt=""><p class="fim-frase">Boa sessão.</p><p>The Fable é um jogo da FF Design Studio. <a href="https://github.com/ff-design-studio/the-fable/releases">Todas as versões</a></p></footer>
 </body>
 </html>
