@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baixar The Fable</title>
+<meta name="description" content="Baixe o aplicativo, entre com o código do mestre e jogue RPG com o seu grupo no mesmo mapa.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#140a07">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="The Fable">
+<meta property="og:description" content="Baixe o aplicativo, entre com o código do mestre e jogue RPG com o seu grupo no mesmo mapa.">
+<meta property="og:image" content="https://ff-design-studio.github.io/the-fable/arte/previa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="arte/marca.svg">
+<link rel="preload" as="image" href="arte/fundo-chama.webp">
+<link rel="stylesheet" href="estilo.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="abertura">
+  <img class="abertura-arte" src="arte/fundo-chama.webp" width="1672" height="941" alt="">
+  <div class="abertura-texto">
+    <p class="marca"><img src="arte/marca.svg" width="44" height="50" alt=""><span>The Fable</span></p>
+    <h1><span>O grupo inteiro</span> <span>na mesma mesa</span></h1>
+    <p class="chamada">Baixe o aplicativo, entre com o código do mestre e jogue no mesmo mapa, com fichas, dados, câmera e voz.</p>
+
+    <div class="baixar" id="baixar">
+      <a class="botao" data-sistema="mac" href="https://github.com/ff-design-studio/the-fable/releases/download/v0.3.1/The-Fable-0.3.1-mac-arm64.dmg">Baixar para Mac</a>
+      <a class="botao" data-sistema="windows" href="https://github.com/ff-design-studio/the-fable/releases/download/v0.3.1/The-Fable-0.3.1-win-x64.exe">Baixar para Windows</a>
+    </div>
+    <div class="celular" hidden>
+      <p>O The Fable roda no computador. Mande este link para você e abra por lá.</p>
+      <button class="botao" type="button" id="copiar">Copiar link</button>
+    </div>
+    <dl class="requisitos">
+      <div><dt>Mac</dt><dd>Chip Apple (M1 ou mais novo), macOS 13 ou mais novo</dd></div>
+      <div><dt>Windows</dt><dd>Windows 10 ou 11, 64 bits</dd></div>
+      <div><dt>Versão</dt><dd>0.3.1, de teste. Cerca de 120 MB</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main>
+  <section class="instalar" aria-labelledby="instalar">
+    <div class="secao-topo">
+      <h2 id="instalar">Como instalar</h2>
+      <p>Seu computador vai mostrar um alerta na primeira vez, porque esta versão de teste ainda não tem o registro pago da Apple e da Microsoft. Libere só se você recebeu este link do seu grupo.</p>
+      <div class="abas" role="tablist" aria-label="Sistema do computador" hidden>
+        <button type="button" role="tab" id="aba-mac" aria-controls="passos-mac" data-sistema="mac">Mac</button>
+        <button type="button" role="tab" id="aba-windows" aria-controls="passos-windows" data-sistema="windows">Windows</button>
+      </div>
+    </div>
+
+    <div class="passos-area">
+      <div class="passos-painel" id="passos-mac" data-sistema="mac">
+        <h3>No Mac</h3>
+        <ol class="passos">
+          <li><h4>Arraste para Aplicativos</h4><p>Abra o arquivo baixado e arraste o The Fable para a pasta Aplicativos.</p></li>
+          <li><h4>Abra e feche o alerta</h4><p>Abra o The Fable. O Mac vai dizer que não conseguiu verificar o app. Feche o alerta sem mover o app para o Lixo.</p></li>
+          <li><h4>Libere nos Ajustes</h4><p>Em <b>Ajustes do Sistema</b>, entre em <b>Privacidade e Segurança</b>, desça até Segurança e clique em <b>Abrir Mesmo Assim</b>. O botão aparece por cerca de uma hora depois da tentativa.</p></li>
+          <li><h4>Confirme com a sua senha</h4><p>É a senha do seu Mac, pedida pelo próprio sistema. Depois disso, o app abre com dois cliques.</p></li>
+        </ol>
+      </div>
+      <div class="passos-painel" id="passos-windows" data-sistema="windows">
+        <h3>No Windows</h3>
+        <ol class="passos">
+          <li><h4>Abra o instalador</h4><p>Dê dois cliques no arquivo baixado. Se o navegador segurar o download, escolha manter o arquivo.</p></li>
+          <li><h4>Passe pelo alerta</h4><p>Na tela azul do Windows, clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</p></li>
+          <li><h4>Siga até o fim</h4><p>Avance pelas telas do instalador. O The Fable aparece no menu Iniciar.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="entrar" aria-labelledby="entrar">
+    <div class="secao-topo">
+      <h2 id="entrar">Como entrar na mesa</h2>
+      <p>Faça isso antes do dia da sessão. Assim o grupo já começa jogando.</p>
+    </div>
+    <figure class="tela"><img src="arte/mesa.webp" width="2400" height="1500" loading="lazy" alt="Mesa do The Fable na visão de um jogador: o mapa de um estacionamento à noite, com os personagens do grupo, a ficha no canto e o botão de rolar dados."></figure>
+    <ol class="passos passos-linha">
+      <li><h4>Crie a sua conta</h4><p>Escolha uma senha que você não usa em outro lugar e guarde bem. Esta versão ainda não recupera senha.</p></li>
+      <li><h4>Digite o código</h4><p>São 6 letras e números que o mestre passa. Na tela inicial, use <b>Entrar com código</b>.</p></li>
+      <li><h4>Monte o personagem</h4><p>Escolha corpo, cabelo, roupa e acessórios, ou envie a sua própria arte.</p></li>
+      <li><h4>Espere o mestre abrir</h4><p>Quando a sessão começar, um aviso aparece no app. Entre e libere câmera e microfone.</p></li>
+    </ol>
+  </section>
+
+  <section class="ajuda" aria-labelledby="ajuda">
+    <h2 id="ajuda">Se algo não funcionar</h2>
+    <div class="duvidas">
+      <details><summary>A câmera ou a voz não conectam</summary><p>Algumas redes bloqueiam a ligação direta entre os computadores. O mapa e os dados continuam funcionando. Usem uma chamada em outro app para conversar durante a sessão.</p></details>
+      <details><summary>O código não foi encontrado</summary><p>Confira as 6 letras e números com o mestre. Depois, abra o menu <b>Mesa</b> e veja se <b>Jogar pelo servidor online</b> está marcado.</p></details>
+      <details><summary>Minha conta sumiu</summary><p>Quem testou uma versão anterior pode estar jogando só no próprio computador. No menu <b>Mesa</b>, marque <b>Jogar pelo servidor online</b> e crie a conta de novo.</p></details>
+      <details><summary>Meu Mac tem chip Intel</summary><p>Ainda não há instalador para ele. Avise quem mandou este link.</p></details>
+      <details><summary>Deu outro erro</summary><p>Tire um print da tela e mande para quem convidou você, contando o que estava fazendo na hora.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="fim">
+  <img src="arte/fundo-escalada.webp" width="1920" height="1081" loading="lazy" alt="">
+  <div class="fim-texto"><p class="fim-frase">Boa sessão.</p><a class="botao" href="#baixar">Voltar para o download</a></div>
+</footer>
+
+<script src="pagina.js"></script>
+</body>
+</html>
