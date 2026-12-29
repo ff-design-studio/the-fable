@@ -16,8 +16,8 @@ No ar em https://ff-design-studio.github.io/the-fable/, pelo GitHub Pages, a par
 
 ## Publicar uma versão
 
-1. Crie a Release com os instaladores e os arquivos `latest`. O aplicativo lê os `latest` da Release mais recente; sem eles, ninguém recebe o aviso.
-2. Rode `node publicar.mjs <pasta-do-jogo>`. Ele lê as novidades que o próprio jogo mostra e troca os links, o número e o quadro de novidades.
+1. Se o aplicativo mudou, crie a Release com os instaladores e os arquivos `latest`. O aplicativo lê os `latest` da Release mais recente; sem eles, ninguém recebe o aviso.
+2. Rode `node publicar.mjs <pasta-do-jogo>`. Ele lê as novidades que o próprio jogo mostra e troca o número e o quadro. Os links vão para a Release mais recente, depois de conferir os dois instaladores. A arte de cada versão fica em `ARTES`, no mesmo arquivo.
 3. Confira no computador, faça o commit e o push na `main`.
 
 Para ver no computador, rode `python3 -m http.server 4321` nesta pasta e abra `http://localhost:4321`.
